@@ -7,6 +7,9 @@ __pycache__/
 backend/models/*.onnx
 backend/models/*.bin
 
+# Your private YouTube API key
+backend/youtube_api_key.txt
+
 # Node / build
 frontend/node_modules/
 frontend/dist/

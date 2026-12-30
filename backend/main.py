@@ -5,6 +5,7 @@ import re
 import threading
 from io import BytesIO
 from pathlib import Path
+from typing import Literal
 
 import lameenc
 import numpy as np
@@ -12,6 +13,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from kokoro_onnx import Kokoro
 from pydantic import BaseModel, Field
+
+import trends
 
 MODELS_DIR = Path(__file__).parent / "models"
 MODEL_PATH = MODELS_DIR / "kokoro-v1.0.onnx"
@@ -160,6 +163,22 @@ def scene_audio(req: TTSRequest):
         "pcm16": base64.b64encode(pcm.tobytes()).decode("ascii"),
         "sentences": sentences,
     }
+
+
+class SeoRequest(BaseModel):
+    script: str = Field(min_length=1, max_length=100_000)
+    topic: str = Field(default="", max_length=100)
+    audience: Literal["both", "us", "asia"] = "both"
+    shorts: bool = False
+
+
+@app.post("/api/seo")
+def seo(req: SeoRequest):
+    """Tags, hashtags, description and upload time from live YouTube searches."""
+    try:
+        return trends.analyse(req.script, req.topic, req.audience, req.shorts)
+    except ConnectionError as e:
+        raise HTTPException(status_code=502, detail=str(e))
 
 
 @app.on_event("startup")

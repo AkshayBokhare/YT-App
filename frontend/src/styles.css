@@ -173,6 +173,18 @@ canvas.preview[hidden] { display: none; }
 .progress { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
 .progress div { height: 100%; background: var(--accent); transition: width 0.2s; }
 
+/* Tags & description */
+.seo-form { display: grid; grid-template-columns: minmax(0, 1fr) 160px auto; gap: 10px; align-items: end; }
+.seo-form .text-input { width: 100%; min-width: 0; }
+.seo-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 640px) { .seo-form { grid-template-columns: 1fr; } }
+.upload-time { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); font-weight: 600; font-size: 0.92rem; }
+.seo-block { display: grid; gap: 8px; }
+.seo-block .chip { padding: 4px 10px; font-size: 0.85rem; overflow-wrap: anywhere; }
+.seo-block .chip small { color: var(--muted); }
+.seo-videos { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 0.88rem; }
+.seo-videos a { color: var(--accent); }
+
 /* Cartoon tab */
 .actions-help { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
 .actions-help code { background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 5px; font-size: 0.8rem; }

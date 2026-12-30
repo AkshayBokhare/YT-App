@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import SeoPanel from "./SeoPanel.jsx";
 import VoicePicker from "./VoicePicker.jsx";
 import { SpeedSlider, errorMessage, formatTime, timestamp } from "./AudioTab.jsx";
 import { MOTIONS, NEEDS_DEPTH, decodePcm16, getSize, loadImage, loadVideo, renderVideo, resolveMotion } from "./video/engine.js";
@@ -297,6 +298,8 @@ export default function VideoTab({ voices }) {
             </div>
           )}
         </section>
+
+        <SeoPanel script={script} shorts={format === "9:16"} />
 
         {(busy || result) && (
           <section className="card result">

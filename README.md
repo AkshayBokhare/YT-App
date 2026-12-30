@@ -6,6 +6,7 @@ no API key, no character limit, no monthly bill.
 
 ```
 backend/   Python FastAPI + kokoro-onnx: POST /api/tts returns MP3
+  trends.py  tags, description and upload time from live YouTube searches
   models/  kokoro-v1.0.onnx + voices-v1.0.bin (downloaded once)
 frontend/  React (Vite) UI with two tabs:
            Audio: text → MP3
@@ -49,6 +50,21 @@ of audio) takes about 2 minutes to generate.
    background music.
 5. **Generate video**, watch the live preview, then **Download MP4** (H.264 + AAC,
    ready to upload to YouTube).
+
+### Tags & description
+
+After writing the script, click **Find trending tags** (needs internet). **Tag** shows
+hashtags, tags and keywords; **Description** shows a short text to edit and copy. One line
+suggests when to upload. Setting a main topic gives better results.
+
+- Phrases come from YouTube's live search suggestions in the US, India, Pakistan, the
+  Philippines, Indonesia and Singapore. Only phrases that match the script are kept. Short
+  phrases from the script are sent to YouTube, never the whole script.
+- Optional: to also use tags from the most-viewed videos of the last 60 days, create a free
+  YouTube Data API v3 key in [Google Cloud Console](https://console.cloud.google.com/) and
+  save it in `backend/youtube_api_key.txt` (ignored by git). No restart is needed.
+- YouTube says tags play a minimal role in discovery. Title, thumbnail and how long people
+  watch matter much more, and no tool can guarantee a viral video.
 
 ### Motions and effects (per scene, or "Motion for all scenes")
 

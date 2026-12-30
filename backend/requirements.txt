@@ -3,3 +3,4 @@ numpy
 lameenc
 fastapi
 uvicorn[standard]
+tzdata
