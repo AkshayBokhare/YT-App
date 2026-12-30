@@ -1,0 +1,23 @@
+SD-App (Audio + Video)
+======================
+
+Everything runs on your own PC. It is free: no account, no API key, no limits.
+
+ONE-TIME SETUP
+1. Install Python 3.12: https://www.python.org/downloads/
+   On the first install screen, tick "Add Python to PATH".
+2. Install Node.js (LTS version): https://nodejs.org/
+3. Unzip this folder somewhere, for example C:\SD-App
+   (it's best if the path has no spaces or Hindi letters).
+4. Double-click setup.bat and wait until it says "Setup finished" (5-10 minutes, needs internet).
+
+EVERY TIME YOU USE IT
+1. Double-click start.bat.
+   Two black windows open (keep them open), then the app opens in your browser:
+   http://localhost:5173
+2. To stop, close the two black windows.
+
+Use Chrome or Edge. Making videos works best on a PC with a decent graphics card,
+but any normal PC works, just slower.
+
+How to use the Video tab: see README.md

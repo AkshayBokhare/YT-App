@@ -1,0 +1,5 @@
+kokoro-onnx>=0.4
+numpy
+lameenc
+fastapi
+uvicorn[standard]
